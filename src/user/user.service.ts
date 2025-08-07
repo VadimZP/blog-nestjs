@@ -7,6 +7,7 @@ import { Repository } from 'typeorm';
 import { sign, Secret } from 'jsonwebtoken';
 import { LoginDto } from '@/user/dto/login-user.dto';
 import * as bcrypt from 'bcrypt';
+import { UpdateUserDto } from '@/user/dto/update-user.dto';
 
 @Injectable()
 export class UserService {
@@ -72,6 +73,30 @@ export class UserService {
     const { password, ...rest } = user;
 
     return rest;
+  }
+
+  async updateUser(userId: number, updateUserDto: UpdateUserDto) {
+    const user = await this.findById(userId);
+    Object.assign(user, updateUserDto);
+
+    return await this.userRepository.save(user);
+  }
+
+  async findById(id: number): Promise<User> {
+    const user = await this.userRepository.findOne({
+      where: {
+        id,
+      },
+    });
+
+    if (!user) {
+      throw new HttpException(
+        `User with ID ${id} not found`,
+        HttpStatus.NOT_FOUND,
+      );
+    }
+
+    return user;
   }
 
   generateToken(user: User) {

@@ -3,9 +3,11 @@ import {
   BeforeUpdate,
   Column,
   Entity,
+  OneToMany,
   PrimaryGeneratedColumn,
 } from 'typeorm';
 import * as bcrypt from 'bcrypt';
+import { Article } from '@/article/entities/article.entity';
 
 @Entity({ name: 'users' })
 export class User {
@@ -26,6 +28,9 @@ export class User {
 
   @Column({ default: '' })
   image: string;
+
+  @OneToMany(() => Article, (article) => article.author)
+  articles: Article[];
 
   @BeforeInsert()
   @BeforeUpdate()

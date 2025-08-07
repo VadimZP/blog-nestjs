@@ -8,7 +8,7 @@ const config: PostgresConnectionOptions = {
   username: 'admin',
   password: 'admin123',
   database: 'blog',
-  entities: [__dirname + '/**/*.entity.{ts,js}'],
+  entities: [__dirname + '/**/*.entity.ts'], // Only TS files during dev
   migrationsTableName: 'migrations',
   migrations: [__dirname + '/migrations/**/*.ts'],
 };
